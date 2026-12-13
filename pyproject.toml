@@ -1,0 +1,33 @@
+[project]
+name = "digit-yolo"
+version = "0.1.0"
+description = "Detect digits with YOLO and read them as whole numbers"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ultralytics>=8.3",
+    "h5py",
+    "huggingface-hub",
+    "matplotlib",
+    "pandas",
+]
+
+# PyTorch builds: "gpu" for NVIDIA, "cpu" for everything else. They cannot be installed together.
+[project.optional-dependencies]
+cpu = ["torch", "torchvision"]
+gpu = ["torch", "torchvision"]
+
+[dependency-groups]
+dev = ["ipykernel", "jupyterlab"]
+
+[tool.uv]
+package = false
+conflicts = [[{ extra = "cpu" }, { extra = "gpu" }]]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", extra = "cpu" }
+torchvision = { index = "pytorch-cpu", extra = "cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
