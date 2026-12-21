@@ -3,3 +3,16 @@
 Reads house numbers in photos. A fine-tuned YOLO11n finds the individual digits, and a small set of geometric rules joins them into whole numbers such as `380`.
 
 On the 13,068 photos of the SVHN test set, it reads **84.5% of the numbers completely correctly**.
+
+## How it works
+
+```
+photo  ->  YOLO11n  ->  3, 8, 0 with boxes  ->  join_digits  ->  "380"
+```
+
+1. **Detection.** The model has ten classes, one per digit. For every digit it finds, it predicts the class, a box and a confidence.
+2. **Joining.** `join_digits` goes through the digits from left to right and puts neighbours in the same number when they are close, level and of similar height. The limits are relative to digit height, so they don't depend on the distance to the number.
+
+I detect digits rather than whole numbers because there are only ten digits, while a model with one class per number could never read a number it wasn't trained on. It also means one photo can contain several numbers of any length. The price is that one missed digit makes the whole number wrong.
+
+Numbers are returned as text, so `007` keeps its zeros. The confidence of a number is that of its least certain digit.
