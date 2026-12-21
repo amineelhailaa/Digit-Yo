@@ -16,3 +16,22 @@ photo  ->  YOLO11n  ->  3, 8, 0 with boxes  ->  join_digits  ->  "380"
 I detect digits rather than whole numbers because there are only ten digits, while a model with one class per number could never read a number it wasn't trained on. It also means one photo can contain several numbers of any length. The price is that one missed digit makes the whole number wrong.
 
 Numbers are returned as text, so `007` keeps its zeros. The confidence of a number is that of its least certain digit.
+
+## Results
+
+| Test set | |
+| --- | --- |
+| Whole numbers read correctly | 84.5% |
+| mAP50, single digits | 0.906 |
+| Precision / recall | 0.908 / 0.880 |
+| mAP50-95 | 0.433 |
+
+A number counts as correct only if the output matches the label exactly, with nothing missing and nothing extra. The confidence limit (0.25) was chosen on the validation photos, not on the test set.
+
+| Digits in the number | Correct | Photos |
+| --- | --- | --- |
+| 1 | 77% | 2,483 |
+| 2 | 86% | 8,356 |
+| 3 | 85% | 2,081 |
+| 4 | 83% | 146 |
+| 5 | 0% | 2 |
