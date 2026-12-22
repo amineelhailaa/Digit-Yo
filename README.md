@@ -35,3 +35,14 @@ A number counts as correct only if the output matches the label exactly, with no
 | 3 | 85% | 2,081 |
 | 4 | 83% | 146 |
 | 5 | 0% | 2 |
+
+## Data
+
+[SVHN](http://ufldl.stanford.edu/housenumbers/) in its original format: 46,470 street photos with a box around each of their 99,289 digits. I hold out 10% of the training photos for validation, split by photo so that digits from one photo never end up in two sets.
+
+Two properties of the data shaped the training setup:
+
+- **The photos are tiny** (median 104 x 47 pixels in the training set), so training runs at 320 pixels.
+- **They are cropped around the number**, so the digits look large. Strong scale augmentation (`scale=0.7`) shows the model smaller digits as well.
+
+Flips are turned off, because a mirrored digit is no longer the same digit.
