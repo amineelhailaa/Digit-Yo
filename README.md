@@ -83,3 +83,7 @@ uv run --no-sync jupyter lab
 Training took about 25 minutes on an RTX 4090. The other notebooks run without a GPU, though evaluation is slower.
 
 On a server without a desktop, OpenCV may fail with a missing `libGL.so.1`. Installing `libgl1` and `libglib2.0-0` fixes that.
+
+## Licences
+
+SVHN is for non-commercial use only. Ultralytics YOLO and the trained weights are under AGPL-3.0.
