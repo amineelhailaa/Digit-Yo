@@ -46,3 +46,12 @@ Two properties of the data shaped the training setup:
 - **They are cropped around the number**, so the digits look large. Strong scale augmentation (`scale=0.7`) shows the model smaller digits as well.
 
 Flips are turned off, because a mirrored digit is no longer the same digit.
+
+## Limitations
+
+- **Vertical numbers are not joined.** An `8` above a `5` comes out as two numbers.
+- **Similar shapes get confused** in blurry photos. The most common mix-up is an `8` read as a `6`.
+- **Ordinary photos are untested.** The scores are for SVHN photos at 320 pixels. `07_read_numbers.ipynb` predicts at 640 to help with smaller numbers, but I haven't measured accuracy there.
+- **Some labels look incomplete.** At least one "mistake" I looked at seems to be a correct reading of a digit the label left out. I don't know how common this is.
+
+Joining vertical numbers and checking the single-digit mistakes for label errors are the next things I would work on.
