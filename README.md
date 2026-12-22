@@ -69,3 +69,17 @@ Joining vertical numbers and checking the single-digit mistakes for label errors
 | `07_read_numbers.ipynb` | Read new photos or a webcam | |
 
 Each notebook uses files written by earlier ones. The data, weights and metrics are not tracked in git.
+
+## Running it
+
+The project uses Python 3.12 and [uv](https://docs.astral.sh/uv/). PyTorch comes in two variants:
+
+```bash
+uv sync --extra gpu   # NVIDIA GPU
+uv sync --extra cpu   # everything else
+uv run --no-sync jupyter lab
+```
+
+Training took about 25 minutes on an RTX 4090. The other notebooks run without a GPU, though evaluation is slower.
+
+On a server without a desktop, OpenCV may fail with a missing `libGL.so.1`. Installing `libgl1` and `libglib2.0-0` fixes that.
