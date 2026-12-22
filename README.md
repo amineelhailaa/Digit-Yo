@@ -55,3 +55,17 @@ Flips are turned off, because a mirrored digit is no longer the same digit.
 - **Some labels look incomplete.** At least one "mistake" I looked at seems to be a correct reading of a digit the label left out. I don't know how common this is.
 
 Joining vertical numbers and checking the single-digit mistakes for label errors are the next things I would work on.
+
+## Project structure
+
+| Notebook | Purpose | Output |
+| --- | --- | --- |
+| `01_load_data.ipynb` | Download SVHN and flatten its MATLAB labels | `data/raw/`, `data/labels.csv` |
+| `02_eda.ipynb` | Digit balance, number length, digit size | |
+| `03_preprocessing.ipynb` | Clean boxes, split, convert to YOLO format | `data/yolo/` |
+| `04_training.ipynb` | Fine-tune YOLO11n | `best.pt` |
+| `05_evaluation.ipynb` | Score digits and whole numbers, look at mistakes | `metrics.json` |
+| `06_save_to_huggingface.ipynb` | Publish the weights and model card | Hugging Face repository |
+| `07_read_numbers.ipynb` | Read new photos or a webcam | |
+
+Each notebook uses files written by earlier ones. The data, weights and metrics are not tracked in git.
